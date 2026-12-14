@@ -26,7 +26,7 @@ esac
 [ -f "$JSON_PATH" ] || { echo "JSON 파일이 없습니다: $JSON_IN" >&2; exit 1; }
 
 # 다른 곳(수동 편집 등)에서 커밋했을 수 있으므로 원격에 맞춰 둔다
-git fetch origin "$BRANCH" --quiet || true
+git fetch origin "$BRANCH" --quiet 2>/dev/null || true
 if git rev-parse --verify --quiet "origin/$BRANCH" >/dev/null; then
   if ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
     git pull --rebase --autostash origin "$BRANCH" --quiet
